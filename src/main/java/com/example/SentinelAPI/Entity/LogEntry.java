@@ -5,6 +5,7 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
+
 @Entity
 @Table(name = "log_entries")
 @Data
