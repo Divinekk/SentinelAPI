@@ -20,7 +20,7 @@ public class BruteForceDetectionService {
     public List<DetectionResult> detect() {
 
         // Step 1: Get all logs from the last 5 minutes
-        LocalDateTime fiveMinutesAgo = LocalDateTime.now().minusMinutes(5);
+        LocalDateTime fiveMinutesAgo = LocalDateTime.now().minusMinutes(60);
         List<LogEntry> recentLogs = logEntryRepo.findByTimestampAfter(fiveMinutesAgo);
 
         // Step 2: Get a unique list of all IP addresses in those logs
@@ -49,8 +49,8 @@ public class BruteForceDetectionService {
                 result.setSeverity("HIGH");
                 result.setSourceIp(ip);
                 result.setEventCount(count);
-                result.setTimeWindowMinutes(5);
-                result.setDescription("IP " + ip + " made " + count + " requests in 5 minutes");
+                result.setTimeWindowMinutes(60);
+                result.setDescription("IP " + ip + " made " + count + " requests in 60 minutes");
                 result.setDetectedAt(LocalDateTime.now());
                 detectionResultRepo.save(result);
                 results.add(result);

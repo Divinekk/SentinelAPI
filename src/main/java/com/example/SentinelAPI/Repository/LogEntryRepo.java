@@ -10,3 +10,4 @@ public interface LogEntryRepo extends JpaRepository <LogEntry, Long> {
     List<LogEntry> findByIpAddress(String ipAddress);
     List<LogEntry> findByTimestampAfter(LocalDateTime timestamp);
 }
+
