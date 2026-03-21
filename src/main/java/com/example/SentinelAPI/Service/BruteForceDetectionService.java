@@ -19,7 +19,7 @@ public class BruteForceDetectionService {
 
     public List<DetectionResult> detect() {
 
-        // Step 1: Get all logs from the last 5 minutes
+        // Step 1: Get all logs from the last 60 minutes
         LocalDateTime fiveMinutesAgo = LocalDateTime.now().minusMinutes(60);
         List<LogEntry> recentLogs = logEntryRepo.findByTimestampAfter(fiveMinutesAgo);
 
